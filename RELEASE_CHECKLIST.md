@@ -25,7 +25,7 @@ Use this checklist before creating a public release.
 - [ ] Verify signed artifact:
   - `unzip -l webcompat-build/build/webdev-compat.modl | grep -E 'certificates.p7b|signatures.properties'`
 
-## 4. Tag and Publish
+## 4. Tag and Stage
 
 GitHub release workflow triggers on tags matching `v*`.
 
@@ -37,9 +37,15 @@ GitHub release workflow triggers on tags matching `v*`.
 - [ ] Push branch and tag:
   - `git push origin main`
   - `git push origin vX.Y.Z`
-- [ ] Verify GitHub Actions `Build and Release` succeeded and attached the `.modl` artifact
+- [ ] Verify GitHub Actions `Build and Release` succeeded and attached the `.modl` artifact to a **draft** release
 
-## 5. Post-Release
+## 5. Verify and Publish
+
+- [ ] The hosted runner generates a temporary signing key. Before publication, replace the draft asset with the module signed using the retained release key. Verify the certificate fingerprint and all payload signatures.
+- [ ] Install the exact draft download on a disposable Gateway and run the hosted-file smoke test above. Keep the release in draft if any checks fail.
+- [ ] Document certificate changes and compatibility, publish the draft, then compare the public download checksum to the tested file.
+
+## 6. Post-Release
 
 - [ ] Install module in staging/production gateway and verify representative endpoints
 - [ ] Record release notes/changelog entry
